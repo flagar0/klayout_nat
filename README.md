@@ -35,9 +35,30 @@ parasitics are one click away, and the devices keep the names and nets of your n
 
 ![Ratsnest: selecting an imported device draws lines to the devices and pins on the same nets](doc/gifs/ratsnest.gif)
 
+## Device catalog
+
+[doc/demo_import](doc/demo_import) holds a netlist with at least one example of every device Import Netlist knows,
+44 instances and 8 pins. Import `demo_import.spice` with `demo_import.sch` to see each one placed as in the schematic.
+
+![The demo schematic, grouped by device type](doc/demo_import/demo_import_sch.png)
+
+![The demo netlist imported into KLayout](doc/demo_import/demo_import_layout_zoom.png)
+
+| Group | SPICE model | PCell | In the demo |
+|---|---|---|---|
+| MOS | `sg13_lv_nmos`, `sg13_lv_pmos`, `sg13_hv_nmos`, `sg13_hv_pmos` | `nmos`, `pmos`, `nmosHV`, `pmosHV` | XM1 to XM5 (XM5 with `m=2`) |
+| RF MOS | the same models with `rfmode=1` | `rfnmos`, `rfpmos`, `rfnmosHV`, `rfpmosHV` | XM6 to XM9 |
+| Resistors | `rppd`, `rhigh`, `rsil` | `rppd`, `rhigh`, `rsil` | XR1 to XR7 (`b` bends, `m=2`) |
+| Capacitors | `cap_cmim`, `cap_rfcmim`, `sg13_hv_svaricap` | `cmim`, `rfcmim`, `SVaricap` | XC1 to XC7 (`m=3`, `Nx=4`) |
+| Bipolar | `npn13G2`, `npn13G2l`, `npn13G2v`, `pnpMPA` | same names | XQ1 to XQ5 |
+| ESD | `diodevdd_2kv`, `diodevdd_4kv`, `diodevss_2kv`, `diodevss_4kv`, `nmoscl_2`, `nmoscl_4` | `esd` | XD1 to XD6 |
+| Diodes | `schottky_nbl1`, `dantenna`, `dpantenna` | `schottky`, `dantenna`, `dpantenna` | XD7 to XD9 |
+| Taps and isolation | `ntap1`, `ptap1`, `isolbox` | same names | XR8, XR9, XD10 |
+| Pads | `bondpad` | `bondpad` | XX1, XX2 (`size=80u`, `60u`) |
+
 ## Status
 
-Version 1.1. KLayout 0.29 or later with Python 3.9 or later.
+Version 1.2. KLayout 0.29 or later with Python 3.9 or later.
 
 | Tool | IHP SG13G2 | sky130A | You also need |
 |---|---|---|---|

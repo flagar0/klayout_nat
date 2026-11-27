@@ -1,0 +1,54 @@
+** sch_path: /foss/designs/demo_import/demo_import.sch
+**.subckt demo_import IN RF_IN OUT OUT_HV RF_OUT VDD GND VB
+*.ipin IN
+*.ipin RF_IN
+*.opin OUT
+*.opin OUT_HV
+*.opin RF_OUT
+*.iopin VDD
+*.iopin GND
+*.iopin VB
+XM1 OUT IN GND GND sg13_lv_nmos w=2u l=0.13u ng=2
+XM2 OUT IN VDD VDD sg13_lv_pmos w=4u l=0.13u ng=2
+XM3 OUT_HV IN GND GND sg13_hv_nmos w=1u l=0.45u ng=1
+XM4 OUT_HV IN VDD VDD sg13_hv_pmos w=2u l=0.4u ng=1
+XM5 N1 VB GND GND sg13_lv_nmos w=1u l=0.13u ng=1 m=2
+XM6 RF_OUT RF_IN GND GND sg13_lv_nmos w=1.0u l=0.72u ng=2 m=1 rfmode=1
+XM7 RF_OUT RF_IN VDD VDD sg13_lv_pmos w=2.0u l=0.72u ng=2 m=1 rfmode=1
+XM8 RF_OUT RF_IN GND GND sg13_hv_nmos w=1.0u l=0.72u ng=1 m=1 rfmode=1
+XM9 RF_OUT RF_IN VDD VDD sg13_hv_pmos w=1.0u l=0.72u ng=1 m=1 rfmode=1
+XR1 VDD N1 sub! rppd w=1e-6 l=4e-6 m=1 b=0
+XR2 N1 OUT sub! rppd w=0.5e-6 l=10e-6 m=1 b=2
+XR3 N1 GND sub! rppd w=2e-6 l=2e-6 m=2 b=0
+XR4 VDD VB sub! rhigh w=0.5e-6 l=0.96e-6 m=1 b=0
+XR5 VB GND sub! rhigh w=1e-6 l=8e-6 m=1 b=1
+XR6 IN N2 sub! rsil w=0.5e-6 l=0.5e-6
+XR7 N2 GND sub! rsil w=1e-6 l=5e-6
+XC1 OUT GND cap_cmim w=7.0e-6 l=7.0e-6
+XC2 VDD GND cap_cmim w=20e-6 l=10e-6
+XC3 N2 GND cap_cmim w=5e-6 l=5e-6 m=3
+XC4 RF_OUT GND GND cap_rfcmim w=10.0e-6 l=10.0e-6 wfeed=5.0e-6
+XC5 RF_IN GND GND cap_rfcmim w=20e-6 l=15e-6 wfeed=3e-6
+XC6 VB VDD VB sub! sg13_hv_svaricap w=3.74u l=0.3u Nx=1
+XC7 N2 VDD N2 sub! sg13_hv_svaricap w=3.74u l=0.3u Nx=4
+XQ1 VDD VB N3 GND npn13G2 Nx=1
+XQ2 VDD VB N3 GND npn13G2 Nx=4
+XQ3 VDD VB N3 GND npn13G2l Nx=1 El=1.0
+XQ4 VDD VB N3 GND npn13G2v Nx=1 El=1.0
+XQ5 GND N3 VDD pnpMPA a=4e-12 p=8e-06
+XD1 VDD IN GND diodevdd_2kv
+XD2 VDD OUT GND diodevdd_4kv
+XD3 VDD IN GND diodevss_2kv
+XD4 VDD OUT GND diodevss_4kv
+XD5 VDD GND nmoscl_2
+XD6 VDD GND nmoscl_4
+XD7 N3 VDD GND schottky_nbl1 Nx=1 Ny=1
+XD8 GND IN dantenna l=0.78u w=0.78u
+XD9 IN VDD dpantenna l=0.78u w=0.78u
+XR8 VDD N4 ntap1 R=196 w=1e-6 l=1e-6
+XR9 GND N5 ptap1 R=196 w=1e-6 l=1e-6
+XD10 N5 VDD GND isolbox l=10u w=10u
+XX1 IN bondpad size=80u shape=0 padtype=0
+XX2 OUT bondpad size=60u shape=0 padtype=0
+**.ends
+.end
